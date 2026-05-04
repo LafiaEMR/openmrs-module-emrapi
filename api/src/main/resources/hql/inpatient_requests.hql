@@ -4,8 +4,8 @@ select
     dispoEncounter,
     dispo.obsGroup,
     dispo,
-    (select o from Obs o where o.obsGroup = dispo.obsGroup and o.voided = 0 and o.concept = :admitLocationConcept) as admitLocation,
-    (select o from Obs o where o.obsGroup = dispo.obsGroup and o.voided = 0 and o.concept = :transferLocationConcept) as transferLocation
+    (select o from Obs o where o.obsGroup = dispo.obsGroup and o.voided = false and o.concept = :admitLocationConcept) as admitLocation,
+    (select o from Obs o where o.obsGroup = dispo.obsGroup and o.voided = false and o.concept = :transferLocationConcept) as transferLocation
 from
     Obs as dispo
 inner join dispo.encounter as dispoEncounter
